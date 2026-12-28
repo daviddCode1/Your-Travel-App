@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Travel Year: your trips as a 60-second globe video</title>
+<meta name="claude:search" content="Your Travel Year, a tool that turns a list of trips into a 60-second vertical travel video on a spinning 3D globe. You enter a home city and each trip's stops and transport, or describe them in plain words, and the animated reel plays beside the editor with coloured routes, flags, new-country stamps and a year timeline. Also known as a travel map animation or year-in-travel recap maker.">
+<meta name="description" content="Turn the places you went into a 60-second travel video on a spinning 3D globe, ready to post.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Travel Year">
+<meta property="og:description" content="Add the places you went and get a 60-second video of your trips flying round a 3D globe, ready for Reels and TikTok. Free, no sign-up.">
+<meta property="og:url" content="https://www.travelyear.app/">
+<meta name="twitter:card" content="summary">
+<script>try{if(localStorage.getItem('travel-reel-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700&family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Twemoji Country Flags;src:url(https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.10/dist/TwemojiCountryFlags.woff2) format('woff2');unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F;font-display:swap}
+:root{--paper:#FFFFFF;--surface:#F1F3F8;--line:#DCE1EB;--ink:#0B1530;--mist:#5A6583;--gold:#FFB542;--rose:#C8344F;--idle:#C3CADA;--focus:#1F55E0;--panel:#FFFFFF;
+--shadow:0 18px 40px #0B153029;--glow:0 0 0 1px #0B15301a,0 34px 70px -34px #0B153080;
+--r0:#E0306B;--r1:#D97200;--r2:#A88600;--r3:#0E9A5E;--r4:#0A93AD;--r5:#8250E6;--r6:#C735AE;--r7:#5A9A18;
+--b0:#ff5c8f;--b1:#ff9e29;--b2:#ffde38;--b3:#6bffb8;--b4:#40e6f5;--b5:#bd8aff;--b6:#ff6be6;--b7:#9ef55c;
+--display:Anton,Impact,Arial Narrow,sans-serif;--ui:Overpass,system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--paper:#0A1230;--surface:#131D45;--line:#273461;--ink:#F2F4FA;--mist:#9AA6C8;--rose:#FF7A93;--idle:#3A4878;--focus:#FFB542;--panel:#0E173A;
+--shadow:0 18px 40px #0009;--glow:0 0 0 1px #273461,0 40px 90px -40px #4a7dff88;
+--r0:#ff5c8f;--r1:#ff9e29;--r2:#ffde38;--r3:#6bffb8;--r4:#40e6f5;--r5:#bd8aff;--r6:#ff6be6;--r7:#9ef55c;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--ui)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+.page{max-width:1120px;margin:0 auto;padding:28px 20px 40px;display:grid;gap:26px;grid-template-areas:'head' 'stage' 'edit'}
+.head{grid-area:head}
+.stage{grid-area:stage}
+.edit{grid-area:edit;min-width:0}
+@media (min-width:880px){
+  .page{grid-template-columns:auto minmax(0,1fr);grid-template-areas:'stage head' 'stage edit';column-gap:56px;row-gap:28px;padding-top:40px}
+  .stage{position:sticky;top:24px;align-self:start}
+}
+
+.head h1{font:400 clamp(30px,3.6vw,44px)/1.08 var(--display);margin:0;max-width:24ch;letter-spacing:.01em;text-wrap:balance}
+.nw{white-space:nowrap}
+.head p{margin:10px 0 0;color:var(--mist);font-size:17px;max-width:44ch}
+.planlink{display:inline-flex;align-items:center;gap:8px;margin-top:14px;border:1px solid var(--line);border-radius:999px;padding:8px 15px 6px;font-weight:700;font-size:15px;color:var(--ink);text-decoration:none}
+.planlink svg{width:16px;height:16px;color:var(--gold)}
+.head .planbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-top:14px;padding:10px 14px 8px;border-radius:12px;background:var(--surface);color:var(--ink);font-size:15px;max-width:none}
+.planbar a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+
+.stage{--h:min(64vh,600px);width:calc(var(--h)*9/16);max-width:100%;justify-self:center;display:grid;gap:14px}
+@supports (height:1svh){.stage{--h:min(64svh,600px)}}
+@media (min-width:880px){.stage{--h:min(calc(100vh - 170px),760px)}}
+.frame{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#03050d;box-shadow:var(--glow)}
+.frame canvas{width:100%;height:100%;display:block}
+.veil{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;background:#03050dd9;color:var(--mist);font-weight:600}
+.player{display:flex;align-items:center;gap:12px}
+.play{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center}
+.play svg{width:20px;height:20px}
+.scrub{flex:1;min-width:0;margin:0;accent-color:var(--gold)}
+.time{font-variant-numeric:tabular-nums;color:var(--mist);font-size:14px;white-space:nowrap}
+.save{width:100%;border:0;border-radius:14px;padding:14px 16px 12px;background:var(--gold);color:#2A1800;font-weight:800;font-size:17px}
+.save:disabled{opacity:.7;cursor:default}
+.note{margin:0;color:var(--mist);font-size:14px}
+.note:empty{display:none}
+
+.setup{margin:0;font-size:19px;line-height:2.15;color:var(--mist)}
+.setup .ac{display:inline-block;position:relative;vertical-align:baseline}
+.field{background:none;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:0 2px;color:var(--ink);font-weight:700;line-height:1.5}
+.field:focus{border-bottom-color:var(--focus);outline:none}
+.field.bad{border-bottom-color:var(--rose)}
+#year{width:3.4em;text-align:center}
+#unit{padding-right:4px}
+#unit option{background:var(--panel)}
+
+.quick{margin-top:22px;display:grid;gap:10px}
+.lab{display:block;font-size:14px;font-weight:600;color:var(--mist);margin:0 0 5px}
+.box{width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px 8px}
+.box:focus{border-color:var(--mist);outline:none}
+.box:focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+textarea.box{resize:vertical;min-height:76px}
+.qacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:7px 16px 5px;font-weight:700;font-size:15px;position:relative}
+.pill.ghost{background:none;color:var(--ink);border-color:var(--line);cursor:pointer}
+.pill:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.pill:disabled{opacity:.6}
+.vh{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+
+.listhead{display:flex;align-items:baseline;gap:12px;margin:30px 0 4px}
+.listhead h2{margin:0;font-size:21px;font-weight:800}
+.example,.warn,.undo{margin:4px 0 12px;font-size:15px;color:var(--mist)}
+.warn{color:var(--rose)}
+.link{background:none;border:0;padding:0;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--mist);text-underline-offset:3px}
+.link.quiet{color:var(--mist);font-weight:400}
+.link.danger{color:var(--rose);text-decoration-color:currentColor}
+
+.trips{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.trip{border-bottom:1px solid var(--line)}
+.trip-head{display:grid;grid-template-columns:54px minmax(0,1fr) 22px;gap:12px;align-items:start;width:100%;padding:15px 4px 13px;background:none;border:0;text-align:left}
+.mon{font:400 25px/1.05 var(--display);color:var(--mist)}
+.trip.open .mon{color:var(--ink)}
+.tname{display:block;font-weight:700;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.tname.empty{color:var(--mist);font-weight:600}
+.route{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;color:var(--mist);font-size:14px}
+.route span{display:inline-flex;align-items:center;gap:5px}
+.route svg{width:15px;height:15px;color:var(--c);flex:none}
+.chev{width:22px;height:22px;color:var(--mist);margin-top:4px;transition:transform .2s}
+.trip.open .chev{transform:rotate(180deg)}
+
+.tbody{padding:2px 4px 22px 70px}
+@media (max-width:560px){.tbody{padding-left:4px}}
+.tfields{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:12px}
+.tfields .wide{grid-column:1/-1}
+select.box{padding-right:8px}
+
+.rail{list-style:none;margin:20px 0 0;padding:0}
+.rail>li{position:relative;padding:0 0 16px 32px;--c:transparent;--n:transparent}
+.rail>li::before{content:'';position:absolute;left:9px;top:0;height:21px;width:3px;background:var(--c)}
+.rail>li::after{content:'';position:absolute;left:9px;top:21px;bottom:0;width:3px;background:var(--n)}
+.rail .dot{position:absolute;z-index:1;left:3px;top:14px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--c)}
+.rail .origin .dot,.rail .ret .dot{border-color:var(--ink)}
+.rail .origin{padding-top:8px;padding-bottom:22px;font-weight:700}
+.rail .origin .dot{top:13px}
+.rail .origin::before{display:none}
+.homename{font-weight:700;color:var(--ink)}
+.srow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.srow .ac{position:relative;flex:1 1 170px;min-width:0}
+.modes{display:inline-flex;flex:none;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:2px}
+.modes button{height:38px;min-width:38px;border:0;border-radius:9px;background:none;color:var(--mist);display:grid;place-items:center;padding:0 9px;font-weight:700;font-size:14px}
+.modes svg{width:19px;height:19px}
+.modes button[aria-pressed=true]{background:var(--sel,var(--gold));color:#0A1230}
+.x{width:38px;height:38px;flex:none;border:0;border-radius:9px;background:none;color:var(--mist);display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.x:hover{color:var(--ink)}
+.chips{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:3px 12px 1px;font-size:13px;color:var(--mist)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--surface)}
+.notebox{margin-top:9px}
+.chip.dist{font-variant-numeric:tabular-nums}
+.route .ttotal{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.distrow{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap;font-size:14px;color:var(--mist)}
+.distrow .box{width:120px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--ink)}
+.brand img{width:24px;height:24px}
+.tools{display:flex;align-items:center;gap:8px}
+.langwrap{position:relative;display:inline-flex}
+.langwrap::after{content:'';position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:2px solid var(--mist);border-bottom:2px solid var(--mist);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.langsel{-webkit-appearance:none;appearance:none;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 30px 4px 13px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.langsel option{background:var(--panel);color:var(--ink)}
+.langsel:disabled{opacity:.6;cursor:default}
+.themebtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:none;border-radius:999px;padding:6px 13px 4px;font-size:14px;font-weight:600;color:var(--ink)}
+.themebtn svg{width:16px;height:16px}
+@media (max-width:480px){.themebtn .tl{display:none}.themebtn{padding:7px 9px}}
+.addstop .dot{width:11px;height:11px;left:5px;top:13px;border-width:2px;border-color:var(--idle)}
+.addstop button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:6px 0;color:var(--ink);font-weight:700}
+.addstop svg{width:17px;height:17px;color:var(--r1)}
+.ret .srow{gap:10px}
+.ret .lead{color:var(--mist)}
+.ret{padding-bottom:4px!important}
+.tfoot{margin-top:18px}
+
+.ac input.bad{border-color:var(--rose)}
+.ac-list{position:absolute;z-index:30;left:0;top:calc(100% + 4px);min-width:100%;width:max-content;max-width:min(360px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);line-height:1.4;font-size:16px}
+.ac-list button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 13px 8px;font-weight:600;color:var(--ink)}
+.ac-list button:hover,.ac-list button.on{background:var(--surface)}
+.ac-list small{color:var(--mist);font-weight:400;font-size:14px}
+
+.listacts{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:16px}
+.add{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 16px 8px;font-weight:800;font-size:16px}
+.add svg{width:18px;height:18px;color:var(--r1)}
+.grow{flex:1}
+
+.credits{max-width:1120px;margin:0 auto;padding:0 20px 36px;color:var(--mist);font-size:13px}
+@media (min-width:880px){.credits{text-align:right}}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="head">
+  <div class="topbar"><span class="brand"><img src="favicon.svg" alt="">Your Travel Year</span><div class="tools"><span class="langwrap"><select id="lang" class="langsel" aria-label="Language" data-t-aria="aLang"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></span><button id="theme" class="themebtn" type="button">Dark mode</button></div></div>
+  <h1 data-t-nw="h1">Your year of travel as a <span class="nw">60-second</span> globe video</h1>
+  <p data-t="sub">Add the places you went and how you got there. The globe flies you through every trip, ready to post as a Reel or TikTok.</p>
+  <a id="planlink" class="planlink" href="plan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10.5h16M8.5 4v4M15.5 4v4"/></svg><span data-pw="link">Plan your 2027 trips</span></a>
+  <p class="planbar" id="planbar" hidden><span data-pw="bar">You’re editing your 2027 plans.</span> <a href="plan.html" data-pw="back">Back to the planner</a> <a href="./" data-pw="recap">My trips video</a></p>
+</header>
+
+<section class="stage" aria-label="Video preview" data-t-aria="aPreview">
+  <div class="frame">
+    <canvas id="reel" aria-label="Animated travel video preview" data-t-aria="aCanvas"></canvas>
+    <div class="veil" id="veil" data-t="loading">Loading the globe…</div>
+  </div>
+  <div class="player">
+    <button id="play" class="play" type="button" aria-label="Pause"></button>
+    <input id="scrub" class="scrub" type="range" min="0" max="1000" value="0" aria-label="Position in the video" data-t-aria="aScrub">
+    <span class="time" id="time">0:00 / 0:00</span>
+  </div>
+  <button id="save" class="save" type="button" hidden data-t="save">Save video</button>
+  <p class="note" id="savemsg"></p>
+  <p class="note" id="lengthnote"></p>
+</section>
+
+<section class="edit" aria-labelledby="tripsh">
+  <p class="setup"><span data-t="setup1">Trips from </span><span class="ac"><input id="home" class="field" type="text" autocomplete="off" aria-label="Home city" data-t-aria="aHome"></span><span data-t="setup2"> in </span><input id="year" class="field" type="text" inputmode="numeric" maxlength="4" aria-label="Year" data-t-aria="aYear"><span data-t="setup3">, with distances in </span><select id="unit" class="field" aria-label="Distance unit" data-t-aria="aUnit"><option value="mi" data-t="optMi">miles</option><option value="km" data-t="optKm">kilometres</option></select><span data-t="setup4">.</span></p>
+
+  <div class="quick" id="quick" hidden>
+    <div>
+      <label class="lab" for="story" data-t="storyLab">Or tell Claude where you went</label>
+      <textarea id="story" class="box" rows="3" data-t-ph="storyPh" placeholder="In March I flew to Lisbon, took the train to Porto and flew home. In July we drove to Paris and back…"></textarea>
+    </div>
+    <div class="qacts">
+      <button id="storygo" class="pill" type="button" data-t="storyGo">Add these trips</button>
+      <label class="pill ghost" id="passes" hidden><span data-t="passes">Add boarding pass photos</span><input id="passfiles" class="vh" type="file" accept="image/*" multiple></label>
+      <span class="note" id="storymsg"></span>
+    </div>
+    <p class="note" id="passmsg" hidden data-t="passMsg">Claude reads the route and date from each photo on your own account. The photos are not kept.</p>
+  </div>
+
+  <div class="listhead"><h2 id="tripsh" data-t="tripsH">Your trips</h2></div>
+  <p class="example" id="examplenote"><span data-t="exA">These are example trips. Edit them, or </span><button id="clearex" class="link" type="button" data-t="exBtn">clear them and start your own</button><span data-t="exB">.</span></p>
+  <p class="warn" id="warn" hidden></p>
+  <ol class="trips" id="trips"></ol>
+  <div class="listacts">
+    <button id="addtrip" class="add" type="button"><span data-t="addTrip">Add a trip</span></button>
+    <span class="grow"></span>
+    <button id="clearall" class="link quiet" type="button" data-t="clearAll">Clear all</button>
+    <button id="example" class="link quiet" type="button" data-t="showEx">Show the example</button>
+  </div>
+  <p class="undo" id="undo" hidden><span data-t="undoA">Trips cleared. </span><button id="undobtn" class="link" type="button" data-t="undoBtn">Undo</button></p>
+</section>
+
+</main>
+<footer class="credits" data-t="credits">Earth imagery: NASA Blue Marble and Natural Earth. City data: GeoNames, CC BY 4.0. Flags: Twemoji, CC BY 4.0.</footer>
+
+<script src="i18n.js"></script>
+<script src="plan-words.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
